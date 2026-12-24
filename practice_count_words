@@ -1,0 +1,7 @@
+def count_words(text: str) -> int:
+    """Count the number of words in a string."""
+    return len(text.split())
+print(count_words("Hello, world! This is a test."))  # Output
+print(count_words("bir iki üç"))
+
+print(count_words("")) 
