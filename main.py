@@ -42,8 +42,36 @@
 #     except Exception as error:
 #         print(f"Could not read {path.name}: {error}")
 
+# from pathlib import Path
+# from reader import load_folder
+
+# for document in load_folder(Path("data")):
+#     print(document.name, document.word_count())
+
+import json
+import sys
 from pathlib import Path
+from document import Document
 from reader import load_folder
 
-for document in load_folder(Path("data")):
-    print(document.name, document.word_count())
+
+def save_json(documents: list[Document], output: Path) -> None:
+    records = [document.to_dict() for document in documents]
+    content = json.dumps(records, ensure_ascii=False, indent=2)
+    output.write_text(content, encoding="utf-8")
+
+
+def main() -> None:
+    folder = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("data")
+
+    try:
+        documents = load_folder(folder)
+    except FileNotFoundError as error:
+        sys.exit(str(error))
+
+    save_json(documents, Path("output.json"))
+    print(f"Saved {len(documents)} documents to output.json")
+
+
+if __name__ == "__main__":
+    main()
